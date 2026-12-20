@@ -19,7 +19,7 @@
       <ul>
         <li><a href="#sobre">Sobre</a></li>
         <li><a href="#servicos">Serviços</a></li>
-        <li><a href="#senha">Senha</a></li>
+        <li><a href="#senha">Segurança</a></li>
         <li><a href="#contato">Contato</a></li>
       </ul>
     </nav>
@@ -151,6 +151,52 @@ inteligencia_artificial
           <ul id="lista-dicas"></ul>
         </div>
       </div>
+
+      <!-- Gerador de senhas -->
+      <h2 class="titulo-gerador">Gerador de senhas</h2>
+      <p class="aviso">
+        🔑 A senha é criada só aqui, no seu navegador. Ela não é enviada nem salva.
+        Copie e guarde em um lugar seguro antes de sair da página.
+      </p>
+
+      <div class="cartao gerador">
+        <div class="modos" role="radiogroup" aria-label="Tipo de senha">
+          <label class="modo"><input type="radio" name="modo" value="frase" checked> Frase de senha (mais fácil de lembrar)</label>
+          <label class="modo"><input type="radio" name="modo" value="aleatoria"> Senha aleatória</label>
+        </div>
+
+        <div id="opcoes-frase" class="opcoes">
+          <label for="qtd-palavras">Palavras: <strong id="valor-palavras">5</strong></label>
+          <input type="range" id="qtd-palavras" min="4" max="7" value="5">
+        </div>
+
+        <div id="opcoes-aleatoria" class="opcoes" hidden>
+          <label for="tamanho">Tamanho: <strong id="valor-tamanho">16</strong> caracteres</label>
+          <input type="range" id="tamanho" min="12" max="32" value="16">
+          <label class="marcar"><input type="checkbox" id="usar-simbolos" checked> Incluir símbolos (!@#$%)</label>
+        </div>
+
+        <div class="campo">
+          <input type="text" id="gerada" readonly aria-label="Senha gerada" autocomplete="off"
+                 autocorrect="off" autocapitalize="off" spellcheck="false">
+        </div>
+        <p id="forca-gerada" class="resultado" aria-live="polite"></p>
+
+        <div class="botoes">
+          <button type="button" id="gerar" class="botao">Gerar outra</button>
+          <button type="button" id="copiar" class="botao botao-whatsapp" disabled>Copiar</button>
+        </div>
+        <p id="aviso-copia" class="aviso-copia" aria-live="polite"></p>
+
+        <div class="dicas">
+          <h3>Como usar bem</h3>
+          <ul>
+            <li>Use uma senha diferente em cada conta, principalmente no e-mail, Instagram e WhatsApp.</li>
+            <li>Ative a verificação em duas etapas sempre que o aplicativo oferecer.</li>
+            <li>Guarde as senhas em um gerenciador de senhas ou em um caderno guardado com cuidado.</li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <!-- Seção: contato -->
@@ -169,5 +215,6 @@ inteligencia_artificial
   </footer>
 
   <script src="script.js"></script>
+  <script src="generator.js"></script>
 </body>
 </html>
