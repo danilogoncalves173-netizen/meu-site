@@ -233,10 +233,23 @@ h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); margin-bottom: .6rem; }
 .foto-perfil {
   display: block;
   width: 100%;
-  max-width: 420px;
+  max-width: 320px;
   height: auto;
   margin: 0 auto;
   border-radius: var(--raio);
   border: 1px solid var(--borda);
   box-shadow: 0 20px 60px rgba(0, 0, 0, .5);
+}
+
+@media (max-width: 800px) {
+  .sobre { gap: 1.5rem; }
+  .sobre-visual { order: -1; }
+  .foto-perfil {
+    width: 150px;
+    max-width: 150px;
+    border-radius: 50%;
+    border: 3px solid var(--ciano);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .4);
+    margin: 0;
+  }
 }
