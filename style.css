@@ -253,3 +253,11 @@ h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); margin-bottom: .6rem; }
     margin: 0;
   }
 }
+
+/* Evita que a foto alargue a página no celular */
+.sobre > * { min-width: 0; }
+.sobre-visual { max-width: 100%; }
+.foto-perfil { max-width: min(320px, 100%); }
+@media (max-width: 800px) {
+  .foto-perfil { width: 150px; max-width: 150px; }
+}
