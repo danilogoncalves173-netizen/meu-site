@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Bloqueia qualquer conexão de rede feita por scripts e o envio de formulários:
+       a senha digitada nunca sai do navegador. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Danilo Gonçalves | Segurança da Informação & IA</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <nav class="nav">
+      <a href="#sobre" class="logo">&lt;DG/&gt;</a>
+      <ul>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#senha">Verificador de senha</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Seção 1: apresentação -->
+    <section id="sobre" class="secao sobre">
+      <div class="sobre-texto">
+        <p class="tag">Olá, eu sou</p>
+        <h1>Danilo <span class="destaque">Gonçalves</span></h1>
+        <p class="subtitulo">Estudante de Segurança da Informação e Inteligência Artificial</p>
+        <p class="descricao">
+          Tenho interesse em entender como os sistemas funcionam e como protegê-los.
+          Estudo boas práticas de segurança, privacidade de dados e o uso de IA
+          para criar soluções mais inteligentes e seguras.
+        </p>
+        <ul class="areas">
+          <li>🔐 Segurança da Informação</li>
+          <li>🤖 Inteligência Artificial</li>
+          <li>🛡️ Privacidade de Dados</li>
+          <li>💻 Desenvolvimento Web</li>
+        </ul>
+        <a href="#senha" class="botao">Testar a força de uma senha</a>
+      </div>
+      <div class="sobre-visual" aria-hidden="true">
+        <div class="terminal">
+          <div class="terminal-barra"><span></span><span></span><span></span></div>
+          <pre><code><span class="c-verde">$</span> whoami
+danilo_goncalves
+<span class="c-verde">$</span> cat interesses.txt
+seguranca_da_informacao
+inteligencia_artificial
+<span class="c-verde">$</span> status
+<span class="c-ciano">aprendendo todos os dias...</span><span class="cursor">▋</span></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção 2: verificador de força de senha -->
+    <section id="senha" class="secao verificador">
+      <h2>Verificador de força de senha</h2>
+      <p class="aviso">
+        🔒 Sua senha é analisada só aqui, no seu navegador. Ela não é enviada,
+        não é salva e não fica guardada em lugar nenhum.
+      </p>
+
+      <div class="cartao">
+        <label for="campo-senha">Digite uma senha</label>
+        <div class="campo">
+          <input type="password" id="campo-senha" autocomplete="off" autocorrect="off"
+                 autocapitalize="off" spellcheck="false" placeholder="Sua senha aqui">
+          <button type="button" id="mostrar" aria-label="Mostrar senha">Mostrar</button>
+        </div>
+
+        <div class="medidor" aria-hidden="true"><div id="barra" class="barra"></div></div>
+        <p id="resultado" class="resultado" aria-live="polite">Comece a digitar para ver o resultado.</p>
+
+        <ul id="criterios" class="criterios">
+          <li data-regra="tamanho">Pelo menos 12 caracteres</li>
+          <li data-regra="minuscula">Letra minúscula (a-z)</li>
+          <li data-regra="maiuscula">Letra maiúscula (A-Z)</li>
+          <li data-regra="numero">Número (0-9)</li>
+          <li data-regra="simbolo">Símbolo (!@#$%...)</li>
+        </ul>
+
+        <div id="dicas" class="dicas" hidden>
+          <h3>Dicas para melhorar</h3>
+          <ul id="lista-dicas"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>© <span id="ano"></span> Danilo Gonçalves · Feito com HTML, CSS e JavaScript</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
