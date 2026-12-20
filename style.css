@@ -228,3 +228,15 @@ h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); margin-bottom: .6rem; }
   .sobre { grid-template-columns: 1fr; padding-top: 3rem; }
   .nav ul { gap: 1rem; font-size: .9rem; }
 }
+
+/* Foto de perfil */
+.foto-perfil {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: var(--raio);
+  border: 1px solid var(--borda);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .5);
+}
