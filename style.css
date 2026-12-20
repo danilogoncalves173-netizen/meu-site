@@ -127,6 +127,26 @@ h1 { font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.1; margin: .3rem 0 .8re
 .cursor { animation: piscar 1s steps(1) infinite; color: var(--verde); }
 @keyframes piscar { 50% { opacity: 0; } }
 
+/* Serviços, diferenciais e contato */
+.servicos, .diferenciais, .contato { text-align: center; padding-top: 3rem; padding-bottom: 3rem; }
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.2rem;
+  text-align: left;
+}
+.servico {
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 1.5rem;
+}
+.servico h3 { font-size: 1.1rem; margin-bottom: .6rem; }
+.servico p { color: var(--texto-suave); margin-bottom: .8rem; }
+.servico ul { padding-left: 1.2rem; color: var(--texto-suave); display: grid; gap: .25rem; font-size: .95rem; }
+.destaque-servico { border-color: var(--verde); }
+.botoes-centro { justify-content: center; }
+
 /* Verificador */
 .verificador { text-align: center; }
 h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); margin-bottom: .6rem; }
